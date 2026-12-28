@@ -185,15 +185,19 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:104px;z-
 
 @media(max-aspect-ratio:1/1){#hero .t{bottom:clamp(64px,10.5vh,96px);text-align:left}#hero .row{font-size:clamp(27px,7.7vw,46px)}#hero .row span{display:block}#hero .lb{display:block;margin:0 0 8px;font-size:clamp(15px,4.1vw,20px);font-weight:600;line-height:1.3;letter-spacing:-.01em}#hero .sb{margin-top:14px;font-size:clamp(14px,3.85vw,18px)}}
 @media(max-height:900px) and (min-height:681px){#menu .k{font-size:30px;line-height:1.44}#menu .s{margin-top:18px;padding-top:18px;gap:12px}#menu{padding-bottom:24px}}
-/* 아래로 스크롤: 모든 페이지가 같은 모양 */
-.p .dn{position:absolute;right:clamp(4px,calc(3.13vw - 16px),44px);bottom:0;width:max-content;padding:12px 16px 0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:12px;font:500 16px/1.3 P,sans-serif;letter-spacing:-.012em;color:#e3e7ec;cursor:pointer}.p.on .dn{pointer-events:auto}
-.dn i{position:relative;overflow:hidden;width:2px;height:clamp(34px,7vh,64px);background:rgba(255,255,255,.22)}.dn i::after{content:"";position:absolute;inset:0;background:#ff5a3c;transform:translateY(-100%);animation:flow 2.4s cubic-bezier(.6,0,.3,1) infinite}@keyframes flow{0%{transform:translateY(-100%)}55%,62%{transform:none}100%{transform:translateY(100%)}}
-@media(max-aspect-ratio:1/1){.p .dn{left:0;right:0;margin-inline:auto;gap:8px;padding-top:8px}.dn i{height:clamp(18px,3.9vh,38px)}}
-@media(max-height:560px){.p .dn{gap:7px;padding-top:6px;font-size:15px}.dn i{height:20px}}
-@media(prefers-reduced-motion:reduce){.dn i::after{animation:none;transform:none}}
 @media(max-height:700px) and (max-aspect-ratio:1/1){#hero .t{bottom:80px}}
 </style>
 <style>@media(max-height:770px){#menu .s{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px 40px}}</style>
+<style>
+/* 스크롤 안내: 오른쪽 아래 동그라미. 글자는 첫 화면에만, 동그라미는 마지막 화면 전까지 같은 자리에 남는다 */
+#nx{position:absolute;z-index:4;right:clamp(20px,3.13vw,60px);bottom:clamp(14px,5.2vh,58px);display:flex;align-items:center;gap:12px;font:500 15px/1 P,sans-serif;letter-spacing:-.012em;color:#f1f4f8;border-radius:24px;visibility:hidden;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#nx svg{width:48px;height:48px;overflow:visible;stroke-width:1.1}#nx circle{stroke-opacity:.5;fill:rgba(5,6,8,.34);transition:stroke-opacity .3s}#nx path{stroke-width:1.5;transition:transform .35s cubic-bezier(.2,.8,.2,1)}#nx.lt{color:#15171b}#nx.lt circle{fill:rgba(208,199,189,.9)}
+@media(hover:hover){#nx:hover circle{stroke-opacity:1}#nx:hover path{transform:translateY(3px)}}
+.nogl #nx{display:none}
+@media(max-aspect-ratio:1/1){#nx{right:20px;bottom:clamp(14px,2.6vh,28px)}#nx svg{width:44px;height:44px}}
+@media(max-height:700px) and (max-aspect-ratio:1/1){.plain .card{bottom:80px!important}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){#nx{bottom:12px;font-size:14px}#nx svg{width:38px;height:38px}}
+</style>
 <link rel="stylesheet" href="menu.css">
 </head><body data-shape="3" class="plain">
 <script src="sand.js"></script>
@@ -201,7 +205,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:104px;z-
  <canvas id="gl" aria-hidden="true"></canvas><div id="shade"></div>
  <header><b>온코딩컴퓨터학원</b><div class="hr"><a class="gl w" href="https://talk.naver.com/w4dam6" target="_blank" rel="noopener">톡톡 문의</a><a class="gl" href="tel:051-294-2202" aria-label="전화 상담 051-294-2202"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="w">051-294-2202</span><span class="v">전화</span></a><button class="gl" id="mb" aria-expanded="false" aria-controls="menu"><i></i><span>메뉴</span></button></div></header>
  <aside id="menu" class="gl" aria-label="메뉴"><a class="k" data-s="0" href="comhwal/index.html">컴퓨터활용능력</a><a class="k" data-s="0" href="itq/index.html">ITQ</a><a class="k" data-s="1" href="acc/index.html">회계·세무</a><a class="k" data-s="2" href="code/index.html">코딩</a><a class="k" data-s="3" href="ai/index.html">AI 활용</a><a class="k" data-s="4" href="design/index.html">디자인</a><a class="k" data-s="5" href="cad/index.html">캐드</a><div class="s"><a href="#start">처음 화면</a><a href="course/index.html">개강안내</a><a href="exam/index.html">시험 일정</a><a href="job/index.html">취업안내</a><a href="about/index.html">학원 안내</a><a href="about/index.html#way">오시는 길</a></div><div class="c0"><small>전화 상담</small><a href="tel:051-294-2202">051-294-2202</a><a class="tk" href="https://talk.naver.com/w4dam6" target="_blank" rel="noopener">톡톡 문의</a></div></aside>
- <section class="p" data-a="-1" data-b="9" id="hero"><div class="t"><p class="lb">부산 강서구 명지</p><h1 class="row"><span>할 줄 알면,</span> <span>할 일이 달라진다</span></h1><p class="sb">처음 배우는 분도, 다시 배우는 분도</p></div><button type="button" class="dn">아래로 스크롤<i aria-hidden="true"></i></button></section>
+ <section class="p" data-a="-1" data-b="9" id="hero"><div class="t"><p class="lb">부산 강서구 명지</p><h1 class="row"><span>할 줄 알면,</span> <span>할 일이 달라진다</span></h1><p class="sb">처음 배우는 분도, 다시 배우는 분도</p></div></section>
  <section class="p" data-a="1.85" data-b="3.25"><div class="card gl"><div class="t"><h2>컴퓨터활용능력·ITQ</h2><p class="l">기초부터 실무까지,<br>단계별 학습</p><ul><li>필기 영상 강의 + CBT 제공</li><li>ITQ 공인강사 직접 지도</li></ul></div></div></section>
  <section class="p" data-a="4.3" data-b="5.85"><div class="card gl"><div class="t"><h2>회계·세무</h2><p class="l">어려운 분개,<br>원리부터</p><ul><li>전산회계 1급</li><li>전산세무 2급</li><li>이론·분개 CBT</li></ul></div></div></section>
  <section class="p" data-a="6.9" data-b="8.14"><div class="card gl"><div class="t"><h2>코딩</h2><p class="l">따라 치지 않고,<br>직접 푸는 코딩</p><ul><li>블록코딩</li><li>파이썬</li><li>C언어</li></ul></div></div></section>
@@ -209,6 +213,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:104px;z-
  <section class="p" data-a="10.6" data-b="11.95"><div class="card gl"><div class="t"><h2>디자인</h2><p class="l">빈 화면에서<br>포스터까지</p><ul><li>GTQ</li><li>GTQi</li></ul></div></div></section>
  <section class="p" data-a="13.05" data-b="14.55"><div class="card gl"><div class="t"><h2>캐드</h2><p class="l">어려운 도면,<br>읽는 법부터</p><ul><li>기계 부품 도면</li><li>2D 캐드</li></ul></div></div></section>
  <section class="p" id="end" data-a="16.2" data-b="99"><h2>모두가 더 나은 기회를<br>얻을 수 있도록 <br class="pb">교육하겠습니다</h2><div class="card gl"><a class="fi" href="tel:051-294-2202"><i>전화</i><b>051-294-2202</b></a><a class="fi" href="https://talk.naver.com/w4dam6" target="_blank" rel="noopener"><i>문의</i><b>네이버 톡톡</b></a><a class="fi" href="https://map.naver.com/p/entry/place/1513102708" target="_blank" rel="noopener"><i>오시는 길</i><b>명지국제8로 234 3층</b></a><a class="fi" href="course/index.html"><i>개강안내</i><b>국비과정 · 상시모집</b></a><p class="rg">온코딩컴퓨터학원 · 학원등록번호 제2970호</p></div></section>
+ <button type="button" id="nx" aria-label="다음 내용으로 내려가기"><span>아래로 스크롤</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21.4"/><path d="M16.5 19.8l5.5 5.5 5.5-5.5"/></svg></button>
  <div id="ask" aria-hidden="true"><span></span><i></i></div>
  <div id="load"></div><i id="dot"></i>
 </div>
